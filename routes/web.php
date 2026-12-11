@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\RouteNames;
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\Admin\Category\CreateController as AdminCategoryCreateController;
 use App\Http\Controllers\Admin\Category\DeleteController as AdminCategoryDeleteController;
@@ -58,97 +59,97 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', [PostController::class, 'showHomepage'])->name('main.index');
+Route::get('/', [PostController::class, 'showHomepage'])->name(RouteNames::MAİN_İNDEX);
 
 // Placeholder image generation
 Route::get('/placeholder/{width}/{height}', [PlaceholderController::class, 'generate'])
     ->where(['width' => '[0-9]+', 'height' => '[0-9]+'])
-    ->name('placeholder.generate');
+    ->name(RouteNames::PLACEHOLDER_GENERATE);
 
 Auth::routes(['verify' => false]);
 
 Route::prefix('contacts')->group(function () {
     Route::get('/', [ContactsController::class, 'showContacts'])
-        ->name('contact.index');
+        ->name(RouteNames::CONTACT_İNDEX);
 });
 
 Route::prefix('about')->group(function () {
     Route::get('/', [AboutController::class, 'showAbout'])
-        ->name('about.index');
+        ->name(RouteNames::ABOUT_İNDEX);
 });
 
 Route::prefix('category')->group(function () {
-    Route::get('/', CategoryIndexController::class)->name('category.index');
+    Route::get('/', CategoryIndexController::class)->name(RouteNames::CATEGORY_İNDEX);
     Route::prefix('{category}/posts')->group(function () {
-        Route::get('/', CategoryPostIndexController::class)->name('category.post.index');
+        Route::get('/', CategoryPostIndexController::class)->name(RouteNames::CATEGORY_POST_İNDEX);
     });
 });
 
 Route::prefix('post')->group(function () {
-    Route::get('/{post}', [PostController::class, 'show'])->name('post.show');
+    Route::get('/{post}', [PostController::class, 'show'])->name(RouteNames::POST_SHOW);
 
     Route::prefix('{post}/comments')->group(function () {
-        Route::post('/', PostCommentStoreController::class)->name('post.comments.store');
+        Route::post('/', PostCommentStoreController::class)->name(RouteNames::POST_COMMENTS_STORE);
     });
     Route::prefix('{post}/likes')->group(function () {
-        Route::post('/', PostLikeStoreController::class)->name('post.likes.store');
+        Route::post('/', PostLikeStoreController::class)->name(RouteNames::POST_LİKES_STORE);
     });
 });
 
 Route::prefix('personal')->middleware(['auth'])->group(function () {
-    Route::get('/', PersonalMainIndexController::class)->name('personal.main.index');
+    Route::get('/', PersonalMainIndexController::class)->name(RouteNames::PERSONAL_MAİN_İNDEX);
 
 
     Route::prefix('liked')->group(function () {
-        Route::get('/', PersonalLikedIndexController::class)->name('personal.liked.index');
-        Route::delete('/{post}', PersonalLikedDeleteController::class)->name('personal.liked.delete');
+        Route::get('/', PersonalLikedIndexController::class)->name(RouteNames::PERSONAL_LİKED_İNDEX);
+        Route::delete('/{post}', PersonalLikedDeleteController::class)->name(RouteNames::PERSONAL_LİKED_DELETE);
     });
     Route::prefix('comment')->group(function () {
-        Route::get('/', PersonalCommentIndexController::class)->name('personal.comment.index');
-        Route::delete('/{comment}', PersonalCommentDeleteController::class)->name('personal.comment.delete');
-        Route::patch('/{comment}', PersonalCommentUpdateController::class)->name('personal.comment.update');
-        Route::get('/{comment}', PersonalCommentEditController::class)->name('personal.comment.edit');
+        Route::get('/', PersonalCommentIndexController::class)->name(RouteNames::PERSONAL_COMMENT_İNDEX);
+        Route::delete('/{comment}', PersonalCommentDeleteController::class)->name(RouteNames::PERSONAL_COMMENT_DELETE);
+        Route::patch('/{comment}', PersonalCommentUpdateController::class)->name(RouteNames::PERSONAL_COMMENT_UPDATE);
+        Route::get('/{comment}', PersonalCommentEditController::class)->name(RouteNames::PERSONAL_COMMENT_EDİT);
     });
 });
 
 Route::prefix('admin')->middleware(['auth', 'admin'])->group(function () {
     Route::prefix('main')->group(function () {
-        Route::get('/', AdminMainIndexController::class)->name('admin.main.index');
+        Route::get('/', AdminMainIndexController::class)->name(RouteNames::ADMİN_MAİN_İNDEX);
     });
     Route::prefix('category')->group(function () {
-        Route::get('/', AdminCategoryIndexController::class)->name('admin.category.index');
-        Route::get('/create', AdminCategoryCreateController::class)->name('admin.category.create');
-        Route::post('/', AdminCategoryStoreController::class)->name('admin.category.store');
-        Route::get('/{category}', AdminCategoryShowController::class)->name('admin.category.show');
-        Route::get('/{category}/edit', AdminCategoryEditController::class)->name('admin.category.edit');
-        Route::patch('/{category}', AdminCategoryUpdateController::class)->name('admin.category.update');
-        Route::delete('/{category}', AdminCategoryDeleteController::class)->name('admin.category.delete');
+        Route::get('/', AdminCategoryIndexController::class)->name(RouteNames::ADMİN_CATEGORY_İNDEX);
+        Route::get('/create', AdminCategoryCreateController::class)->name(RouteNames::ADMİN_CATEGORY_CREATE);
+        Route::post('/', AdminCategoryStoreController::class)->name(RouteNames::ADMİN_CATEGORY_STORE);
+        Route::get('/{category}', AdminCategoryShowController::class)->name(RouteNames::ADMİN_CATEGORY_SHOW);
+        Route::get('/{category}/edit', AdminCategoryEditController::class)->name(RouteNames::ADMİN_CATEGORY_EDİT);
+        Route::patch('/{category}', AdminCategoryUpdateController::class)->name(RouteNames::ADMİN_CATEGORY_UPDATE);
+        Route::delete('/{category}', AdminCategoryDeleteController::class)->name(RouteNames::ADMİN_CATEGORY_DELETE);
     });
     Route::prefix('tag')->group(function () {
-        Route::get('/', AdminTagIndexController::class)->name('admin.tag.index');
-        Route::get('/create', AdminTagCreateController::class)->name('admin.tag.create');
-        Route::post('/', AdminTagStoreController::class)->name('admin.tag.store');
-        Route::get('/{tag}', AdminTagShowController::class)->name('admin.tag.show');
-        Route::get('/{tag}/edit', AdminTagEditController::class)->name('admin.tag.edit');
-        Route::patch('/{tag}', AdminTagUpdateController::class)->name('admin.tag.update');
-        Route::delete('/{tag}', AdminTagDeleteController::class)->name('admin.tag.delete');
+        Route::get('/', AdminTagIndexController::class)->name(RouteNames::ADMİN_TAG_İNDEX);
+        Route::get('/create', AdminTagCreateController::class)->name(RouteNames::ADMİN_TAG_CREATE);
+        Route::post('/', AdminTagStoreController::class)->name(RouteNames::ADMİN_TAG_STORE);
+        Route::get('/{tag}', AdminTagShowController::class)->name(RouteNames::ADMİN_TAG_SHOW);
+        Route::get('/{tag}/edit', AdminTagEditController::class)->name(RouteNames::ADMİN_TAG_EDİT);
+        Route::patch('/{tag}', AdminTagUpdateController::class)->name(RouteNames::ADMİN_TAG_UPDATE);
+        Route::delete('/{tag}', AdminTagDeleteController::class)->name(RouteNames::ADMİN_TAG_DELETE);
     });
     Route::prefix('post')->group(function () {
-        Route::get('/', AdminPostIndexController::class)->name('admin.post.index');
-        Route::get('/create', AdminPostCreateController::class)->name('admin.post.create');
-        Route::post('/', AdminPostStoreController::class)->name('admin.post.store');
-        Route::get('/{post}', AdminPostShowController::class)->name('admin.post.show');
-        Route::get('/{post}/edit', AdminPostEditController::class)->name('admin.post.edit');
-        Route::patch('/{post}', AdminPostUpdateController::class)->name('admin.post.update');
-        Route::delete('/{post}', AdminPostDeleteController::class)->name('admin.post.delete');
+        Route::get('/', AdminPostIndexController::class)->name(RouteNames::ADMİN_POST_İNDEX);
+        Route::get('/create', AdminPostCreateController::class)->name(RouteNames::ADMİN_POST_CREATE);
+        Route::post('/', AdminPostStoreController::class)->name(RouteNames::ADMİN_POST_STORE);
+        Route::get('/{post}', AdminPostShowController::class)->name(RouteNames::ADMİN_POST_SHOW);
+        Route::get('/{post}/edit', AdminPostEditController::class)->name(RouteNames::ADMİN_POST_EDİT);
+        Route::patch('/{post}', AdminPostUpdateController::class)->name(RouteNames::ADMİN_POST_UPDATE);
+        Route::delete('/{post}', AdminPostDeleteController::class)->name(RouteNames::ADMİN_POST_DELETE);
     });
     Route::prefix('user')->group(function () {
-        Route::get('/', AdminUserIndexController::class)->name('admin.user.index');
-        Route::get('/create', AdminUserCreateController::class)->name('admin.user.create');
-        Route::post('/', AdminUserStoreController::class)->name('admin.user.store');
-        Route::get('/{user}', AdminUserShowController::class)->name('admin.user.show');
-        Route::get('/{user}/edit', AdminUserEditController::class)->name('admin.user.edit');
-        Route::patch('/{user}', AdminUserUpdateController::class)->name('admin.user.update');
-        Route::delete('/{user}', AdminUserDeleteController::class)->name('admin.user.delete');
+        Route::get('/', AdminUserIndexController::class)->name(RouteNames::ADMİN_USER_İNDEX);
+        Route::get('/create', AdminUserCreateController::class)->name(RouteNames::ADMİN_USER_CREATE);
+        Route::post('/', AdminUserStoreController::class)->name(RouteNames::ADMİN_USER_STORE);
+        Route::get('/{user}', AdminUserShowController::class)->name(RouteNames::ADMİN_USER_SHOW);
+        Route::get('/{user}/edit', AdminUserEditController::class)->name(RouteNames::ADMİN_USER_EDİT);
+        Route::patch('/{user}', AdminUserUpdateController::class)->name(RouteNames::ADMİN_USER_UPDATE);
+        Route::delete('/{user}', AdminUserDeleteController::class)->name(RouteNames::ADMİN_USER_DELETE);
     });
 });
