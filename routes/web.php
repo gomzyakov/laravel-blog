@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\RouteNames;
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\Admin\Category\CreateController as AdminCategoryCreateController;
 use App\Http\Controllers\Admin\Category\DeleteController as AdminCategoryDeleteController;
@@ -45,6 +44,7 @@ use App\Http\Controllers\PlaceholderController;
 use App\Http\Controllers\Post\Comment\StoreController as PostCommentStoreController;
 use App\Http\Controllers\Post\Like\StoreController as PostLikeStoreController;
 use App\Http\Controllers\PostController;
+use App\Http\RouteNames;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
